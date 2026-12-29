@@ -10,7 +10,10 @@
     "esModuleInterop": true,
     "skipLibCheck": true,
     "forceConsistentCasingInFileNames": true,
-    "noUnusedLocals": true
+    "noUnusedLocals": true,
+    "paths": {
+      "@backend/*": ["./src/backend/*"]
+    }
   },
   "exclude": ["remotion.config.ts"]
 }
