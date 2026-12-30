@@ -26,7 +26,8 @@
     "dev": "remotion studio",
     "build": "remotion bundle",
     "upgrade": "remotion upgrade",
-    "lint": "eslint src && tsc"
+    "lint": "eslint src && tsc",
+    "build:day1": "python scripts/generate_voice.py && npx remotion render src/index.ts Day1 out/day1.mp4"
   },
   "allowScripts": {
     "esbuild": false

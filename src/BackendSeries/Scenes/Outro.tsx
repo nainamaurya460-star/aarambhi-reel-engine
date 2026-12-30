@@ -1,5 +1,5 @@
 import React from "react";
-import { AbsoluteFill, spring, useCurrentFrame, useVideoConfig, interpolate } from "remotion";
+import { spring, useCurrentFrame, useVideoConfig } from "remotion";
 import { COLOR_CYAN, COLOR_PURPLE, COLOR_WHITE, CONTENT } from "../../data";
 
 export const Outro: React.FC = () => {
@@ -9,10 +9,36 @@ export const Outro: React.FC = () => {
   const spr1 = spring({ frame, fps, delay: 10 });
   const spr3 = spring({ frame, fps, delay: 50 });
 
+  const scale = spring({
+    frame,
+    fps,
+    from: 1,
+    to: 1.08,
+    config: { damping: 30 },
+  });
+
   return (
-    <AbsoluteFill style={{ justifyContent: "center", alignItems: "center", padding: 60 }}>
+    <div
+      style={{
+        position: "absolute",
+        top: 120,
+        left: 0,
+        right: 0,
+        height: 300,
+        background: "linear-gradient(135deg, rgba(11,15,25,0.8) 0%, rgba(0,0,0,0.9) 100%)",
+        borderRadius: 30,
+        padding: 60,
+        boxShadow: `0 20px 60px rgba(0,0,0,0.5)`,
+        display: "flex",
+        flexDirection: "column",
+        justifyContent: "center",
+        alignItems: "center",
+        opacity: spr1,
+        transition: `transform 0.3s ease`,
+      }}
+    >
       <div style={{
-        background: "rgba(255, 255, 255, 0.05)",
+        background: "rgba(255,255,255,0.05)",
         border: `3px solid ${COLOR_CYAN}`,
         borderRadius: 40,
         padding: 60,
@@ -42,7 +68,6 @@ export const Outro: React.FC = () => {
           opacity: 0.8,
           textAlign: "center",
           marginBottom: 60,
-          lineHeight: 1.4
         }}>
           {CONTENT.outro.tomorrow}
         </div>
@@ -63,6 +88,6 @@ export const Outro: React.FC = () => {
           {CONTENT.outro.button}
         </div>
       </div>
-    </AbsoluteFill>
+    </div>
   );
 };

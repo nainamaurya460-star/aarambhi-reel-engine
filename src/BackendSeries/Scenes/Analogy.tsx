@@ -1,73 +1,89 @@
 import React from "react";
-import { AbsoluteFill, spring, useCurrentFrame, useVideoConfig, interpolate } from "remotion";
-import { COLOR_CYAN, COLOR_PURPLE, COLOR_WHITE, CONTENT } from "../../data";
+import { spring, useCurrentFrame, useVideoConfig, interpolate } from "remotion";
+import { COLOR_CYAN, COLOR_WHITE, CONTENT } from "../../data";
 
 export const Analogy: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
 
-  const titleSpr = spring({ frame, fps });
+  const titleSpr = spring({ frame, fps, delay: 5 });
+  const subtitleSpr = spring({ frame, fps, delay: 20 });
+  const stepSpr = spring({ frame, fps, delay: 40 });
 
   return (
-    <AbsoluteFill style={{ padding: "160px 60px" }}>
-      <h2 style={{
-        fontSize: 70,
-        color: COLOR_WHITE,
-        textAlign: "center",
-        fontFamily: "sans-serif",
+    <div
+      style={{
+        position: "absolute",
+        top: 120,
+        left: 0,
+        right: 0,
+        height: 520,
+        background: "linear-gradient(135deg, rgba(11,15,25,0.8) 0%, rgba(0,0,0,0.9) 100%)",
+        borderRadius: 30,
+        padding: 60,
+        boxShadow: `0 20px 60px rgba(0,0,0,0.5)`,
+        display: "flex",
+        flexDirection: "column",
+        justifyContent: "center",
+        alignItems: "center",
         opacity: titleSpr,
-        marginBottom: 80
-      }}>
+      }}
+    >
+      <h1
+        style={{
+          fontSize: 80,
+          color: COLOR_CYAN,
+          fontFamily: "sans-serif",
+          fontWeight: "bold",
+          textAlign: "center",
+          margin: "0 0 40px 0",
+        }}
+      >
         {CONTENT.analogy.title}
-      </h2>
+      </h1>
 
-      <div style={{ position: "relative", display: "flex", flexDirection: "column", gap: 60 }}>
-        {CONTENT.analogy.steps.map((step, i) => {
-          const spr = spring({ frame, fps, delay: 20 + i * 40 });
-          const arrowSpr = spring({ frame, fps, delay: 45 + i * 40 });
+      <p
+        style={{
+          fontSize: 36,
+          color: COLOR_WHITE,
+          fontFamily: "sans-serif",
+          textAlign: "center",
+          margin: "0 0 60px 0",
+          opacity: subtitleSpr,
+        }}
+      >
+        {CONTENT.analogy.subtitle}
+      </p>
 
-          return (
-            <React.Fragment key={step.label}>
-              <div style={{
-                background: "rgba(255, 255, 255, 0.05)",
-                borderLeft: `8px solid ${i === 2 ? COLOR_PURPLE : COLOR_CYAN}`,
-                padding: "30px 40px",
-                borderRadius: "0 20px 20px 0",
-                opacity: spr,
-                transform: `translateX(${interpolate(spr, [0, 1], [50, 0])}px)`,
-                display: "flex",
-                alignItems: "center",
-                gap: 30
-              }}>
-                <span style={{ fontSize: 80 }}>{step.icon}</span>
-                <div>
-                  <h3 style={{ fontSize: 32, color: COLOR_WHITE, opacity: 0.6, margin: 0, fontFamily: "sans-serif" }}>
-                    {step.label} = {step.role}
-                  </h3>
-                  <p style={{ fontSize: 44, color: COLOR_WHITE, margin: "5px 0 0 0", fontFamily: "sans-serif", fontWeight: "bold" }}>
-                    {step.desc}
-                  </p>
-                </div>
-              </div>
-
-              {i < 2 && (
-                <div style={{
-                  height: 40,
-                  display: "flex",
-                  justifyContent: "center",
-                  alignItems: "center",
-                  fontSize: 50,
-                  color: COLOR_CYAN,
-                  opacity: arrowSpr,
-                  transform: `scale(${arrowSpr})`
-                }}>
-                  ↓
-                </div>
-              )}
-            </React.Fragment>
-          );
-        })}
+      <div
+        style={{
+          display: "grid",
+          gridTemplateColumns: "1fr 1fr 1fr",
+          gap: 20,
+          width: "100%",
+          maxWidth: 800,
+        }}
+      >
+        {[0, 1, 2].map(i => (
+          <div
+            key={i}
+            style={{
+              background: "rgba(255,255,255,0.03)",
+              border: `2px solid ${COLOR_CYAN}`,
+              borderRadius: 20,
+              padding: 30,
+              textAlign: "center",
+              color: COLOR_CYAN,
+              transform: `translateX(${interpolate(stepSpr, [0, 1], [-80, 0])}px)`,
+              opacity: interpolate(stepSpr, [0, 1], [0, 1]),
+            }}
+          >
+            <div style={{ fontSize: 60, marginBottom: 15 }}>{CONTENT.analogy.steps[i].icon}</div>
+            <h3 style={{ fontSize: 24, margin: "10px 0 5px 0", fontFamily: "sans-serif" }}>{CONTENT.analogy.steps[i].label}</h3>
+            <p style={{ fontSize: 18, margin: 0, fontFamily: "sans-serif", opacity: 0.7 }}>{CONTENT.analogy.steps[i].desc}</p>
+          </div>
+        ))}
       </div>
-    </AbsoluteFill>
+    </div>
   );
 };
