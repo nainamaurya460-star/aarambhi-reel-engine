@@ -7,7 +7,6 @@ export const Outro: React.FC = () => {
   const { fps } = useVideoConfig();
 
   const spr1 = spring({ frame, fps, delay: 10 });
-  const spr2 = spring({ frame, fps, delay: 30 });
   const spr3 = spring({ frame, fps, delay: 50 });
 
   return (

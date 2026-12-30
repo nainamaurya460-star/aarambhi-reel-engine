@@ -6,8 +6,6 @@ export const Example: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
 
-  const titleSpr = spring({ frame, fps });
-
   return (
     <AbsoluteFill style={{ padding: "160px 60px" }}>
       <div style={{ textAlign: "center", marginBottom: 60 }}>

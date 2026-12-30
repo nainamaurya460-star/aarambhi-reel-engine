@@ -1,5 +1,5 @@
 import React from "react";
-import { AbsoluteFill, interpolate, useCurrentFrame, useVideoConfig } from "remotion";
+import { interpolate, useCurrentFrame, useVideoConfig } from "remotion";
 import { COLOR_CYAN, COLOR_PURPLE } from "../../data";
 
 export const ProgressBar: React.FC = () => {

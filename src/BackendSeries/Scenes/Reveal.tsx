@@ -1,6 +1,6 @@
 import React from "react";
 import { AbsoluteFill, spring, useCurrentFrame, useVideoConfig, interpolate } from "remotion";
-import { COLOR_CYAN, COLOR_PURPLE, COLOR_WHITE, CONTENT } from "../../data";
+import { COLOR_CYAN, COLOR_WHITE, CONTENT } from "../../data";
 
 export const Reveal: React.FC = () => {
   const frame = useCurrentFrame();
