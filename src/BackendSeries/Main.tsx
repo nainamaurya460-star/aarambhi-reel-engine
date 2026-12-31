@@ -20,8 +20,8 @@ export const Main: React.FC = () => {
 
       <Series>
         {SCENES.map((scene, i) => {
-          const durationSec = scene.duration + 0.3;
-          const durationInFrames = Math.ceil(durationSec * VIDEO_CONFIG.fps);
+          const baseDuration = scene.duration + 0.5; // breathing room padding
+          const durationInFrames = Math.ceil(baseDuration * VIDEO_CONFIG.fps);
           const Component = [Hook, Reveal, Analogy, Example, Summary, Outro][i];
           return (
             <Series.Sequence

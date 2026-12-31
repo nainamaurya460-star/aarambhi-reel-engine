@@ -17,14 +17,13 @@ export const ProgressBar: React.FC = () => {
     <div
       style={{
         position: "absolute",
-        bottom: 40,
-        left: 80,
-        right: 80,
-        height: "6px",
+        top: 0,
+        left: 0,
+        right: 0,
+        height: "8px",
         backgroundColor: "rgba(255, 255, 255, 0.1)",
-        borderRadius: "3px",
         overflow: "hidden",
-        zIndex: 10,
+        zIndex: 30,
       }}
     >
       <div

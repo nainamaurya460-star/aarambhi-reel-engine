@@ -16,13 +16,13 @@ export const Badge: React.FC = () => {
     <div
       style={{
         position: "absolute",
-        top: 60,
+        top: 90,
         left: 0,
         right: 0,
         display: "flex",
         justifyContent: "center",
         opacity,
-        zIndex: 10,
+        zIndex: 20,
       }}
     >
       <div
